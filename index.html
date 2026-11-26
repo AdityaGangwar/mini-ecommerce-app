@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="DeskCraft Studio — An interactive Mini E-Commerce App built with JavaScript objects, dynamic DOM rendering, cart state in localStorage, and a modal checkout preview."
+  />
+  <title>DeskCraft Studio — Mini E-Commerce Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DC</span>
+        <div>
+          <p class="brand-name">DeskCraft Studio</p>
+          <p class="brand-tag">Workspace &amp; Stationery Essentials</p>
+        </div>
+      </div>
+
+      <a href="#cart-section" class="cart-pill" aria-label="Jump to shopping cart">
+        <span>Cart</span>
+        <span id="header-cart-count" class="cart-count-badge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shop-layout">
+    <!-- Product Catalogue (populated dynamically from products array) -->
+    <section class="catalogue-section" aria-labelledby="catalogue-heading">
+      <div class="section-top">
+        <div>
+          <h1 id="catalogue-heading">Curated Workspace Goods</h1>
+          <p class="section-subtitle">
+            Free delivery on orders of ₹500 or more (₹40 delivery fee under ₹500).
+          </p>
+        </div>
+
+        <div id="category-filters" class="category-filters" role="group" aria-label="Filter products by category"></div>
+      </div>
+
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Shopping Cart -->
+    <aside id="cart-section" class="cart-panel" aria-labelledby="cart-heading">
+      <div class="cart-header">
+        <h2 id="cart-heading">Your Cart</h2>
+        <span id="cart-item-summary" class="cart-item-summary">0 items</span>
+      </div>
+
+      <p id="cart-status" class="sr-only" aria-live="polite"></p>
+
+      <div id="empty-cart" class="empty-cart">
+        <p class="empty-cart-title">Your cart is currently empty.</p>
+        <p class="empty-cart-hint">Add any item from the catalogue to see live totals and checkout preview.</p>
+      </div>
+
+      <div id="cart-table-wrap" class="cart-table-wrap" hidden>
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Qty</th>
+              <th scope="col">Line Total</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+      </div>
+
+      <div class="cart-totals">
+        <p id="delivery-hint" class="delivery-hint">Add items worth ₹500 for free delivery.</p>
+
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="subtotal-value">₹0.00</span>
+        </div>
+        <div class="total-row">
+          <span>Delivery Fee</span>
+          <span id="delivery-value">₹0.00</span>
+        </div>
+        <div class="total-row total-row--grand">
+          <span>Grand Total</span>
+          <span id="total-value">₹0.00</span>
+        </div>
+
+        <div class="cart-actions">
+          <button type="button" id="checkout-btn" class="btn btn--primary" disabled>
+            Preview Checkout
+          </button>
+          <button type="button" id="clear-cart-btn" class="btn btn--ghost" disabled>
+            Clear Cart
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal Checkout Preview (Native <dialog>) -->
+  <dialog id="checkout-modal" class="checkout-dialog" aria-labelledby="modal-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <div>
+          <span class="demo-badge">Demo Preview</span>
+          <h2 id="modal-title">Order Summary</h2>
+        </div>
+        <button type="button" id="close-modal-x" class="icon-close-btn" aria-label="Close checkout preview">
+          ✕
+        </button>
+      </div>
+
+      <p class="demo-notice">
+        <strong>Demonstration only:</strong> No payment or card details are collected, and no real order is placed.
+      </p>
+
+      <ul id="modal-items-list" class="modal-items-list"></ul>
+
+      <div class="modal-totals">
+        <div class="total-row">
+          <span>Items</span>
+          <span id="modal-item-count">0</span>
+        </div>
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="modal-subtotal">₹0.00</span>
+        </div>
+        <div class="total-row">
+          <span>Delivery Fee</span>
+          <span id="modal-delivery">₹0.00</span>
+        </div>
+        <div class="total-row total-row--grand">
+          <span>Estimated Total</span>
+          <span id="modal-total">₹0.00</span>
+        </div>
+      </div>
+
+      <p id="demo-order-result" class="demo-order-result" aria-live="polite" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="confirm-demo-btn" class="btn btn--primary">
+          Place Demo Order
+        </button>
+        <button type="button" id="close-modal-btn" class="btn btn--secondary">
+          Back to Shop
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
